@@ -31,10 +31,10 @@ export function Hero() {
           </p>
           <h1
             id="hero-heading"
-            className="mt-7 font-pixel text-[34px] font-medium leading-[0.92] sm:text-[54px] lg:text-[64px]"
+            className="mt-7 font-pixel text-[34px] font-medium leading-[1.02] sm:text-[54px] lg:text-[64px]"
           >
             {LINES.map((line, index) => (
-              <span key={line} className="block leading-[0.92]">
+              <span key={line} className="block leading-[1.02]">
                 <BlurText
                   text={line}
                   trigger="load"
