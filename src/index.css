@@ -77,33 +77,34 @@ body {
   color: var(--ink);
 }
 
-@keyframes nd-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
-@keyframes nd-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.pill-expand {
+  transition:
+    padding-inline 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
-.nd-reveal {
-  animation: nd-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.nd-row-reveal {
-  animation: nd-fade 200ms ease-out both;
-  animation-delay: var(--nd-delay, 0ms);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pill-expand[data-size="md"]:hover,
+  .pill-expand[data-size="md"]:focus-visible {
+    padding-inline: 1.5rem;
+  }
+  .pill-expand[data-size="sm"]:hover,
+  .pill-expand[data-size="sm"]:focus-visible {
+    padding-inline: 1.125rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

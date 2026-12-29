@@ -15,7 +15,7 @@ export type ButtonProps = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-1.5 rounded-full border font-medium transition-colors duration-[180ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-surface whitespace-nowrap";
+  "inline-flex items-center justify-center gap-1.5 rounded-full border font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-surface whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
   primary: "border-transparent bg-accent text-on-accent hover:bg-[var(--accent-hover)]",
@@ -38,16 +38,16 @@ export function Button({
   className = "",
   "aria-label": ariaLabel,
 }: ButtonProps) {
-  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`.trim();
+  const classes = `${base} pill-expand ${variants[variant]} ${sizes[size]} ${className}`.trim();
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} aria-label={ariaLabel} className={classes}>
+      <a href={href} target={target} rel={rel} aria-label={ariaLabel} data-size={size} className={classes}>
         {children}
       </a>
     );
   }
   return (
-    <button type="button" aria-label={ariaLabel} className={classes}>
+    <button type="button" aria-label={ariaLabel} data-size={size} className={classes}>
       {children}
     </button>
   );
