@@ -6,32 +6,28 @@ import { BlurFade } from "./ui/blur-fade";
 import { Button } from "./ui/button";
 
 type SectionHeaderProps = {
-  index: string;
   label: string;
   meta?: string;
 };
 
 const screens = [
-  { label: "01 / Up Next", src: "/screens/up-next.webp", alt: "notedayof Up Next home screen showing today's birthday wish and upcoming dates" },
-  { label: "02 / Contact profile", src: "/screens/contact.webp", alt: "notedayof contact profile with context scratchpad, gift vault, and reminder rules" },
-  { label: "03 / Birthday link", src: "/screens/magic-link.webp", alt: "notedayof public birthday link form with no login required" },
-  { label: "04 / Pending inbox", src: "/screens/inbox.webp", alt: "notedayof pending inbox with approve, merge, and dismiss actions" },
-  { label: "05 / Settings & sync", src: "/screens/settings.webp", alt: "notedayof settings and private calendar feed sync" },
+  { label: "Up Next", src: "/screens/up-next.webp", alt: "notedayof Up Next home screen showing today's birthday wish and upcoming dates" },
+  { label: "Contact profile", src: "/screens/contact.webp", alt: "notedayof contact profile with context scratchpad, gift vault, and reminder rules" },
+  { label: "Birthday link", src: "/screens/magic-link.webp", alt: "notedayof public birthday link form with no login required" },
+  { label: "Pending inbox", src: "/screens/inbox.webp", alt: "notedayof pending inbox with approve, merge, and dismiss actions" },
+  { label: "Settings & sync", src: "/screens/settings.webp", alt: "notedayof settings and private calendar feed sync" },
 ];
 
 const steps = [
   {
-    n: "01",
     title: "Drop one link",
-    body: "Put your /u/link in the group chat. Friends fill in their birthday and favorite things — no account for them, no Sunday spent typing 50 dates. Approve or merge in one click.",
+    body: "Put your link in the group chat. Friends fill in their birthday and favorite things — no account for them, no Sunday spent typing 50 dates. Approve or merge in one click.",
   },
   {
-    n: "02",
     title: "Remember the person",
     body: "Sizes, coffee orders, allergies, how you met, and past gifts sit right beside their name. A scratchpad, not a spreadsheet.",
   },
   {
-    n: "03",
     title: "Act in one tap",
     body: "Reminders at 14 days, 3 days, and 8:00 AM local time, plus a private calendar feed if you want one. Then one tap into WhatsApp, Telegram, or SMS with the wish already written.",
   },
@@ -45,10 +41,10 @@ const refusals = [
   { title: "No bloated social feed", body: "Check it in 10 seconds, then close the tab." },
 ];
 
-function SectionHeader({ index, label, meta }: SectionHeaderProps) {
+function SectionHeader({ label, meta }: SectionHeaderProps) {
   return (
     <div className="flex items-center justify-between border-b border-line/60 pb-2 font-mono text-[11px]">
-      <span className="tracking-[0.06em] text-muted">{`${index} / ${label}`}</span>
+      <span className="tracking-[0.06em] text-muted">{label}</span>
       {meta && <span className="text-faint">{meta}</span>}
     </div>
   );
@@ -59,7 +55,7 @@ export function HowItWorks() {
     <section id="how" aria-labelledby="how-heading" className="border-b border-line/60">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:py-24">
         <div className="max-w-[576px]">
-          <SectionHeader index="01" label="The loop" meta="Three steps" />
+          <SectionHeader label="The loop" meta="Three steps" />
           <h2
             id="how-heading"
             className="mt-8 font-sans text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[40px]"
@@ -68,12 +64,9 @@ export function HowItWorks() {
           </h2>
           <div className="mt-10">
             {steps.map((step) => (
-              <div key={step.n} className="flex flex-col gap-2 border-t border-line/60 py-6 sm:flex-row sm:gap-8">
-                <span className="w-10 shrink-0 font-mono text-[11px] text-faint">{step.n}</span>
-                <div>
-                  <h3 className="font-sans text-[16px] font-medium tracking-[-0.01em] text-ink">{step.title}</h3>
-                  <p className="mt-2 font-sans text-[14px] leading-[1.65] text-muted">{step.body}</p>
-                </div>
+              <div key={step.title} className="border-t border-line/60 py-6">
+                <h3 className="font-sans text-[16px] font-medium tracking-[-0.01em] text-ink">{step.title}</h3>
+                <p className="mt-2 font-sans text-[14px] leading-[1.65] text-muted">{step.body}</p>
               </div>
             ))}
           </div>
@@ -89,7 +82,7 @@ export function FeaturesFolder() {
     <section id="features" aria-labelledby="features-heading" className="border-b border-line/60">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:py-24">
         <div className="max-w-[576px]">
-          <SectionHeader index="02" label="Inside the folder" meta="Tap to reveal" />
+          <SectionHeader label="Inside the folder" meta="Tap to reveal" />
           <h2
             id="features-heading"
             className="mt-8 font-sans text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[40px]"
@@ -122,7 +115,7 @@ export function FeaturesFolder() {
               "Gift Vault",
               "Reminder Rules",
               "Leap-day care",
-              "/u/link · Pending Inbox",
+              "Link · Pending Inbox",
               "Private .ics feed",
             ]}
             onSelect={(value) => setSelected(String(value))}
@@ -144,7 +137,7 @@ export function Manifesto() {
     <section id="manifesto" aria-labelledby="manifesto-heading" className="border-b border-line/60">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:py-24">
         <div className="max-w-[576px]">
-          <SectionHeader index="03" label="What we refuse to build" meta="On purpose" />
+          <SectionHeader label="What we refuse to build" meta="On purpose" />
           <h2
             id="manifesto-heading"
             className="mt-8 font-sans text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[40px]"
@@ -171,6 +164,7 @@ export function Manifesto() {
 
 export function ScreenSwap() {
   const [reduced, setReduced] = useState(false);
+  const [userControlled, setUserControlled] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
@@ -194,7 +188,7 @@ export function ScreenSwap() {
     <section id="screens" aria-labelledby="screens-heading" className="border-b border-line/60">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:py-24">
         <div className="max-w-[576px]">
-          <SectionHeader index="04" label="The screens" meta="Five views · one place" />
+          <SectionHeader label="The screens" meta="Five views · one place" />
           <h2
             id="screens-heading"
             className="mt-8 font-sans text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[40px]"
@@ -206,7 +200,14 @@ export function ScreenSwap() {
           </p>
         </div>
 
-        <div className="screen-swap mt-10">
+        <p className="mt-6 font-mono text-[11px] text-faint">
+          {reduced
+            ? "Static preview · reduced motion"
+            : userControlled
+              ? "Your turn · click or drag to shuffle"
+              : "Auto-shuffling · click a card to take control"}
+        </p>
+        <div className="screen-swap mt-4">
           {reduced ? (
             <BlurFade className="rounded-lg border border-line bg-panel p-3">
               <img
@@ -228,15 +229,16 @@ export function ScreenSwap() {
               depth={70}
               skewAmount={4}
               visibleCards={4}
-              delay={5000}
-              autoplay
-              pauseOnHover
-              draggable={false}
+              delay={3200}
+              autoplay={!userControlled}
+              pauseOnHover={false}
+              draggable={userControlled}
               parallax={0.15}
               dim={0.35}
               cardRadius={10}
               intro={false}
               theme={theme}
+              onCardClick={() => setUserControlled(true)}
             >
               {screens.map((screen, index) => (
                 <Card key={screen.src} className="overflow-hidden">
@@ -268,7 +270,7 @@ export function FinalCta() {
     <section id="start" aria-labelledby="start-heading">
       <div className="mx-auto max-w-[720px] px-5 py-20 sm:py-28">
         <div className="max-w-[576px]">
-          <SectionHeader index="05" label="Start here" meta="$0 forever" />
+          <SectionHeader label="Start here" meta="$0 forever" />
           <h2
             id="start-heading"
             className="mt-8 font-sans text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[44px]"
@@ -277,7 +279,7 @@ export function FinalCta() {
           </h2>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button href={APP_URL} target="_blank" rel="noopener noreferrer">
-              Claim your /u/link — it&rsquo;s free
+              Claim your link — it&rsquo;s free
             </Button>
             <span className="font-mono text-[11px] text-faint">No ads. No streaks. $0 forever.</span>
           </div>

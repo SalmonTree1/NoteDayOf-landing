@@ -8,8 +8,10 @@
     "build": "vite build && bun scripts/prerender.ts"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "geist": "1.10.0",
     "matter-js": "0.20.0",
+    "three": "0.188.0",
     "motion": "15.0.3",
     "react": "19.2.0",
     "react-dom": "19.2.0"
@@ -17,6 +19,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "@types/matter-js": "0.20.2",
+    "@types/three": "0.188.0",
     "@types/node": "22.19.9",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

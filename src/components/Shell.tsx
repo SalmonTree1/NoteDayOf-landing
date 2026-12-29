@@ -25,7 +25,7 @@ export function Shell({ children }: ShellProps) {
       <header className="sticky top-0 z-50 min-h-12 border-b border-line bg-surface/80 backdrop-blur-md">
         <div className="mx-auto flex min-h-12 max-w-[720px] items-center justify-between px-5">
           <a href="#top" className={`font-sans text-[15px] font-semibold tracking-[-0.02em] text-ink ${focusRing}`}>
-            notedayof
+            NoteDayOf
           </a>
           <nav aria-label="Main" className="flex items-center gap-3 sm:gap-5">
             <a href="#how" className={`hidden text-[13px] text-muted transition-colors hover:text-ink sm:inline ${focusRing}`}>
